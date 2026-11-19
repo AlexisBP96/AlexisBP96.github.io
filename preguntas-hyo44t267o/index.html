@@ -125,9 +125,12 @@ td:first-child, th:first-child { font-variant-numeric: tabular-nums; white-space
 /* Cada ítem: [número, texto, pide descripción (0/1), fila en el Excel del centro] */
 const ITEMS = [["1","Actúa como si fuera mucho menor que su edad",0,5],["2","Toma bebidas alcohólicas sin permiso de los padres. Especifique:",1,6],["3","Discute mucho",0,7],["4","Deja sin terminar lo que él /ella empieza",0,8],["5","Disfruta de muy pocas cosas",0,9],["6","Hace la caca fuera de la taza del escusado (en la ropa, en el suelo, etc.)",0,10],["7","Fanfarronea. Le gusta presumir",0,11],["8","No se puede concentrar, no puede estar atento mucho rato",0,12],["9","No se puede quitar ciertas ideas de la cabeza, manías, obsesiones. Especifique:",1,13],["10","No puede quedarse quieto(a); es inquieto(a) o hiperactivo(a)",0,14],["11","Es demasiado dependiente o apegado(a) a los adultos",0,15],["12","Se queja de que se siente solo",0,16],["13","Está confundido(a), o parece como si estuviera en las nubes.",0,17],["14","Llora mucho",0,18],["15","Es cruel con los animales",0,19],["16","Es cruel, abusivo(a) (abusador), o malo(a) con los demás",0,20],["17","Se pierde en sus pensamientos, sueña despierto",0,21],["18","Se hace intencionadamente daño, ha hecho algún intento de suicidio, etc.",0,22],["19","Exige mucha atención",0,23],["20","Rompe o destroza sus cosas, juguetes",0,24],["21","Rompe o destroza las cosas o juguetes de los demás",0,25],["22","No obedece en casa",0,26],["23","No obedece en la escuela",0,27],["24","No come bien",0,28],["25","No se lleva bien con los demás niños/as",0,29],["26","No parece sentirse culpable después de portarse mal",0,30],["27","Se pone celoso fácilmente",0,31],["28","Rompe las reglas en casa, la escuela o en cualquier lugar",0,32],["29","Tiene miedo a ciertos animales, sitios o situaciones (excepto la escuela). Especifique:",1,33],["30","Le da miedo ir a la escuela",0,34],["31","Tiene miedo a hacer o pensar algo malo",0,35],["32","Siente que debe ser perfecto(a)",0,36],["33","Siente o se queja de que nadie lo quiere",0,37],["34","Piensa que es perseguido/a por alguien, siente que otros lo(a) quieren perjudicar",0,38],["35","Se siente menos o cree que no vale nada",0,39],["36","Se lastima accidentalmente con mucha frecuencia, es propenso a tener accidentes",0,40],["37","Se mete mucho en peleas",0,41],["38","Los demás se burlan de él /ella a menudo",0,42],["39","Se junta con niños(as) / jóvenes que se meten en problemas",0,43],["40","Oye cosas que no existen, por ejemplo voces. Especifique:",1,44],["41","Es muy impulsivo/a, actúa sin pensar",0,45],["42","Prefiere más estar solo que con otras personas",0,46],["43","Es mentiroso/a",0,47],["44","Se muerde las uñas",0,48],["45","Es nervioso/a, se ve tenso/a",0,49],["46","Tiene gestos o movimientos nerviosos, tics. Describa:",1,50],["47","Tiene pesadillas",0,51],["48","No les cae bien a otros niños(as)/jóvenes",0,52],["49","Padece de estreñimiento",0,53],["50","Es demasiado miedoso/a",0,54],["51","Se marea",0,55],["52","Se siente demasiado culpable",0,56],["53","Come demasiado",0,57],["54","Se siente muy cansado/a, sin razón para estarlo",0,58],["55","Tiene demasiado peso para su edad",0,59],["56a","Dolores. Especifique:",1,61],["56b","Dolor de cabeza",0,62],["56c","Nauseas, ganas de vomitar",0,63],["56d","Problemas con los ojos (no incluye usar lentes). Describa:",1,64],["56e","Sarpullido u otros problemas con la piel",0,65],["56f","Dolores de estómago",0,66],["56g","Vómitos",0,67],["56h","Otros. Describa:",1,68],["57","Ataca físicamente a otras personas",0,69],["58","Se mete el dedo en la nariz, se araña la piel u otras partes del cuerpo. Describa:",1,70],["59","Juega con sus partes sexuales en público",0,71],["60","Juega mucho con sus genitales, se masturba mucho",0,72],["61","Su trabajo escolar es flojo",0,73],["62","Es torpe, con poca coordinación",0,74],["63","Prefiere jugar con niños/as mayores que él/ella",0,75],["64","Prefiere jugar con niños/as más pequeños que él/ella",0,76],["65","Se niega a hablar fuera de la familia",0,77],["66","Repite algunos actos de forma sucesiva, de forma compulsiva. Describa:",1,78],["67","Se fuga de casa",0,79],["68","Grita mucho",0,80],["69","Reservado/a, se guarda las cosas para sí mismo/a",0,81],["70","Ve cosas que no existen. Describa:",1,82],["71","Es penoso(a), se avergüenza con facilidad",0,83],["72","Quema cosas",0,84],["73","Tiene problemas sexuales. Describa:",1,85],["74","Le gusta llamar la atención o hacerse el /la gracioso(a).",0,86],["75","Es demasiado tímido/a o retraído/a",0,87],["76","Duerme menos que la mayoría de los niños/as de su edad",0,88],["77","Duerme más que la mayoría de los niños/as de su edad, durante el día y/o la noche. Describa:",1,89],["78","No presta atención o se distrae fácilmente",0,90],["79","Tiene problemas para hablar o de lenguaje. Describa:",1,91],["80","Pone la mirada en blanco, ve al vacío.",0,92],["81","Roba en casa",0,93],["82","Roba fuera de casa",0,94],["83","Almacena cosas que no necesita. Describa:",1,95],["84","Comportamiento raro o extraño. Describa:",1,96],["85","Tiene ideas raras o extrañas. Describa:",1,97],["86","Es necio(a), malhumorado(a) o irritable",0,98],["87","Su estado de ánimo o sus sentimientos cambian de un momento a otro",0,99],["88","Pone mala cara",0,100],["89","Es suspicaz, desconfiado/a, receloso / a",0,101],["90","Dice malas palabras o groserías",0,102],["91","Habla de quererse matar.",0,103],["92","Habla o se levanta o camina cuando está dormido/a. Describa:",1,104],["93","Habla demasiado",0,105],["94","Se burla mucho de los demás.",0,106],["95","Tiene muchos berrinches, mal genio",0,107],["96","Piensa mucho en cosas sexuales",0,108],["97","Amenaza a otros",0,109],["98","Se chupa el dedo",0,110],["99","Fuma, masca o inhala tabaco",0,111],["100","No duerme bien. Describa:",1,112],["101","Falta a la escuela, sin motivo.",0,113],["102","Es poco activo/a, lento/a, le falta energía",0,114],["103","Está infeliz, triste o deprimido/a",0,115],["104","Es más ruidoso(a) de lo común",0,116],["105","Consume drogas. Describa:",1,117],["106","Comete actos de vandalismo, destruye cosas públicas",0,118],["107","Se orina en la ropa durante el día",0,119],["108","Se orina en la cama",0,120],["109","Se queja mucho",0,121],["110","Desea ser del sexo opuesto",0,122],["111","No se relaciona con los demás niños/as, no tiene amigos/as",0,123],["112","Se preocupa mucho",0,124],["113","Por favor, describa cualquier problema que tenga su hijo/a y que no aparezca en la lista:",1,125]];
 const OPC = ["No es cierto", "Algo o algunas veces cierto", "Muy cierto o cierto a menudo"];
-const POR_PARTE = 10, PARTES = Math.ceil(ITEMS.length / POR_PARTE);
+/* Modo de prueba: agrega ?prueba al enlace y solo salen las primeras 10 preguntas. */
+const PRUEBA = new URLSearchParams(location.search).has("prueba");
+const VISIBLES = PRUEBA ? ITEMS.slice(0, 10) : ITEMS;
+const POR_PARTE = 10, PARTES = Math.ceil(VISIBLES.length / POR_PARTE);
 const P_REVISION = PARTES + 1, P_ENVIO = PARTES + 2, P_GRACIAS = PARTES + 3;
-const MAX_BLANCOS = 7, MAX_NOTA = 150, CLAVE = "mad-preguntas-v1";
+const MAX_BLANCOS = PRUEBA ? VISIBLES.length : 7, MAX_NOTA = 150, CLAVE = PRUEBA ? "mad-preguntas-prueba" : "mad-preguntas-v1";
 const LETRA = { "Mamá": "M", "Papá": "P", "Otro cuidador": "O" };
 const app = document.getElementById("app");
 /* Opcional: agrega ?wa=5939XXXXXXXX al enlace para que WhatsApp abra directo el chat del centro. */
@@ -139,8 +142,8 @@ function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } cat
 function borrar() { try { localStorage.removeItem(CLAVE); } catch (e) {} }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const respondidas = () => ITEMS.filter((i) => S.r[i[0]] !== undefined).length;
-const sinResponder = () => ITEMS.filter((i) => S.r[i[0]] === undefined);
+const respondidas = () => VISIBLES.filter((i) => S.r[i[0]] !== undefined).length;
+const sinResponder = () => VISIBLES.filter((i) => S.r[i[0]] === undefined);
 const limpio = (t) => t.replace(/\s*(Especifique|Describa)\s*:\s*$/i, "").replace(/\.$/, "");
 const unaLinea = (t) => String(t).replace(/\s+/g, " ").trim().slice(0, MAX_NOTA);
 
@@ -151,7 +154,7 @@ function codigo(st) {
   return "MAD1." + (LETRA[st.quien] || "O") + "." + s + "." + suma(s);
 }
 function mensaje(st) {
-  const lineas = ["Respuestas para el Centro Psicológico MAD", "Responde: " + (st.quien || "Otro cuidador"), codigo(st)];
+  const lineas = [(PRUEBA ? "PRUEBA · " : "") + "Respuestas para el Centro Psicológico MAD", "Responde: " + (st.quien || "Otro cuidador"), codigo(st)];
   const notas = ITEMS.filter((i) => st.d[i[0]] && unaLinea(st.d[i[0]])).map((i) => i[0] + ") " + unaLinea(st.d[i[0]]));
   if (notas.length) lineas.push("Notas:", ...notas);
   return lineas.join("\n");
@@ -163,7 +166,7 @@ function leer(txt) {
   const notas = {}, validos = new Set(ITEMS.map((i) => i[0])), corte = txt.indexOf("Notas:");
   if (corte >= 0) txt.slice(corte).split(/\r?\n/).forEach((l) => { const k = l.match(/^\s*(\d{1,3}[a-h]?)\)\s*(.+)$/); if (k && validos.has(k[1])) notas[k[1]] = k[2].trim(); });
   const r = {}; ITEMS.forEach((i, x) => { if (m[2][x] !== "-") r[i[0]] = +m[2][x]; });
-  return { quien: { M: "Mamá", P: "Papá", O: "Otro cuidador" }[m[1]], r, notas };
+  return { quien: { M: "Mamá", P: "Papá", O: "Otro cuidador" }[m[1]], r, notas, prueba: /PRUEBA ·/.test(txt) };
 }
 function columnaExcel(r) {
   const porFila = {}; ITEMS.forEach((i) => { porFila[i[3]] = r[i[0]] === undefined ? "" : String(r[i[0]]); });
@@ -174,12 +177,13 @@ function columnaExcel(r) {
 /* ---------- pantallas de la familia ---------- */
 function barra(titulo) {
   const n = respondidas();
-  return `<div class="barra"><div class="barra-fila"><strong>${esc(titulo)}</strong><span>${n} de ${ITEMS.length} respondidas</span></div>
-    <div class="riel" role="progressbar" aria-valuemin="0" aria-valuemax="${ITEMS.length}" aria-valuenow="${n}" aria-label="Avance"><i style="width:${(n / ITEMS.length) * 100}%"></i></div></div>`;
+  return `<div class="barra"><div class="barra-fila"><strong>${esc(titulo)}</strong><span>${n} de ${VISIBLES.length} respondidas</span></div>
+    <div class="riel" role="progressbar" aria-valuemin="0" aria-valuemax="${VISIBLES.length}" aria-valuenow="${n}" aria-label="Avance"><i style="width:${(n / VISIBLES.length) * 100}%"></i></div></div>`;
 }
 function vistaBienvenida() {
   const n = respondidas();
   return `<p class="centro">Centro Psicológico MAD</p>
+  ${PRUEBA ? `<p class="aviso">Modo de prueba: solo salen las primeras 10 preguntas.</p>` : ""}
   <h1>Unas preguntas para conocer mejor a tu hijo o hija</h1>
   <p>Tu terapeuta te pide este momento para entender cómo está en casa y enfocar mejor su acompañamiento.</p>
   <ul class="datos">
@@ -192,7 +196,7 @@ function vistaBienvenida() {
   <div class="pila"><h2 id="t-quien">¿Quién responde?</h2>
     <div class="chips" role="radiogroup" aria-labelledby="t-quien">${Object.keys(LETRA).map((q, x) =>
       `<button type="button" class="opcion" role="radio" id="q-${x}" data-quien="${q}" aria-checked="${S.quien === q}">${q}</button>`).join("")}</div></div>
-  <div class="botones"><button type="button" class="boton" id="b-empezar" data-ir="${n ? Math.max(1, Math.min(S.ultimo || 1, PARTES)) : 1}" ${S.quien ? "" : "disabled"}>${n ? `Continuar (${n} de ${ITEMS.length})` : "Empezar"}</button></div>`;
+  <div class="botones"><button type="button" class="boton" id="b-empezar" data-ir="${n ? Math.max(1, Math.min(S.ultimo || 1, PARTES)) : 1}" ${S.quien ? "" : "disabled"}>${n ? `Continuar (${n} de ${VISIBLES.length})` : "Empezar"}</button></div>`;
 }
 function vistaPregunta(i) {
   const [n, t, d] = i, v = S.r[n], esGrupo = /^56[a-h]$/.test(n), abierta = n === "113";
@@ -207,7 +211,7 @@ function vistaPregunta(i) {
   </section>`;
 }
 function vistaParte(p) {
-  const desde = (p - 1) * POR_PARTE, grupo = ITEMS.slice(desde, desde + POR_PARTE);
+  const desde = (p - 1) * POR_PARTE, grupo = VISIBLES.slice(desde, desde + POR_PARTE);
   return barra(`Parte ${p} de ${PARTES}`) + grupo.map(vistaPregunta).join("") +
     `<div class="botones"><button type="button" class="boton secundario" id="b-atras" data-ir="${p - 1}">Atrás</button>
      <button type="button" class="boton" id="b-sigue" data-ir="${p + 1}">${p === PARTES ? "Revisar y enviar" : "Siguiente"}</button></div>`;
@@ -251,7 +255,7 @@ function vistaEquipo() {
   else if (L) {
     const f = ITEMS.filter((i) => L.r[i[0]] === undefined), celda = L.quien === "Papá" ? "D5" : L.quien === "Mamá" ? "E5" : "D5 o E5, según quién haya respondido";
     const notas = ITEMS.filter((i) => L.notas[i[0]]);
-    res = `<div class="caja pila"><h2>Respondió: ${esc(L.quien)}</h2>
+    res = `<div class="caja pila"><h2>Respondió: ${esc(L.quien)}${L.prueba ? " (mensaje de prueba)" : ""}</h2>
       <p>${ITEMS.length - f.length} de ${ITEMS.length} respondidas${f.length ? `. En blanco: ${f.map((i) => esc(i[0])).join(", ")}.` : "."}</p>
       <p>Pega en la celda <strong>${celda}</strong> de la hoja "Inventario de 6 a 18 años". Son 121 filas (de la 5 a la 125); la fila 60 va vacía.</p>
       <textarea class="codigo" id="c-excel" rows="4" readonly>${esc(columnaExcel(L.r))}</textarea>
@@ -306,7 +310,7 @@ app.addEventListener("click", (ev) => {
     document.getElementById(b.id).focus({ preventScroll: true });
     const riel = document.querySelector(".barra"); if (riel) { const t = document.createElement("div"); t.innerHTML = barra(riel.querySelector("strong").textContent); riel.replaceWith(t.firstElementChild); }
   }
-  else if (d.saltar) { const x = ITEMS.findIndex((i) => i[0] === d.saltar); ir(Math.floor(x / POR_PARTE) + 1); const e = document.getElementById("p-" + d.saltar); if (e) e.scrollIntoView({ block: "start" }); }
+  else if (d.saltar) { const x = VISIBLES.findIndex((i) => i[0] === d.saltar); ir(Math.floor(x / POR_PARTE) + 1); const e = document.getElementById("p-" + d.saltar); if (e) e.scrollIntoView({ block: "start" }); }
   else if (d.copiar) copiar(d.copiar);
   else if (d.leer) { const t = document.getElementById("c-pegar").value; L = leer(t); L.texto = t; pintar(false); }
   else if (d.reiniciar) { S = { quien: null, r: {}, d: {}, paso: 0 }; borrar(); pintar(true); }
