@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<style>html{color-scheme:light dark}body{margin:0}[hidden]{display:none!important}</style>
+<title>Preguntas para la familia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Outfit:wght@400;500;600&display=swap">
+<style>
+/* Una sola columna angosta, una pantalla a la vez: bienvenida, partes de 10 preguntas, revisión, envío. */
+:root {
+  --bg: #ffffff;
+  --surface: #f3f5fd;
+  --ink: #1e2a5a;
+  --muted: #56628f;
+  --line: #d6dcf5;
+  --brand: #3d55a7;
+  --brand-strong: #2f4390;
+  --soft: #97a4f4;
+  --on-brand: #ffffff;
+  --note-bg: #fff5d9;
+  --note-ink: #5e4500;
+  --font-ui: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-title: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11162c; --surface: #1a2140; --ink: #e9ecfb; --muted: #a8b1da; --line: #2f3963;
+    --brand: #97a4f4; --brand-strong: #b4bef8; --soft: #4a60b2; --on-brand: #11162c;
+    --note-bg: #382f12; --note-ink: #f1dc9e; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11162c; --surface: #1a2140; --ink: #e9ecfb; --muted: #a8b1da; --line: #2f3963;
+  --brand: #97a4f4; --brand-strong: #b4bef8; --soft: #4a60b2; --on-brand: #11162c;
+  --note-bg: #382f12; --note-ink: #f1dc9e; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-ui); font-size: 1rem; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg);
+}
+main { max-width: 35rem; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1, h2 { margin: 0; text-wrap: balance; }
+h1 { font-family: var(--font-title); font-style: italic; font-weight: 400; font-size: 2.1rem; line-height: 1.12; }
+h2 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+.centro { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; padding-top: 28px; }
+.suave { color: var(--muted); }
+.pila { display: flex; flex-direction: column; gap: 12px; }
+.datos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.datos li { padding-left: 18px; position: relative; }
+.datos li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--soft); }
+.caja { background: var(--surface); border-radius: 14px; padding: 16px; }
+.aviso { background: var(--note-bg); color: var(--note-ink); border-radius: 12px; padding: 12px 14px; font-size: .95rem; }
+
+.barra {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+  padding-block: 12px 10px; display: flex; flex-direction: column; gap: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.barra-fila { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: .9rem; }
+.barra-fila strong { font-weight: 600; }
+.barra-fila span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.riel { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.riel i { display: block; height: 100%; background: var(--brand); border-radius: 3px; transition: width .2s ease; }
+
+.pregunta { display: flex; flex-direction: column; gap: 10px; padding-block: 16px; border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
+.pregunta:last-of-type { border-bottom: 0; }
+.grupo { font-size: .82rem; color: var(--muted); }
+.texto { font-size: 1.06rem; font-weight: 500; display: flex; gap: 10px; }
+.texto .num { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; min-width: 2.2em; }
+.texto span:last-child { min-width: 0; }
+.opciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.opcion {
+  font: inherit; font-size: .88rem; line-height: 1.25; min-height: 56px; padding: 8px 6px;
+  border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink);
+  cursor: pointer; text-wrap: balance; transition: background .15s ease, border-color .15s ease;
+}
+.opcion[aria-checked="true"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); font-weight: 600; }
+label.mas { font-size: .88rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+textarea, .codigo {
+  font: inherit; font-size: .95rem; width: 100%; border: 1.5px solid var(--line); border-radius: 12px;
+  background: var(--bg); color: var(--ink); padding: 10px 12px; resize: vertical;
+}
+.codigo { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; word-break: break-all; }
+
+.botones { display: flex; gap: 10px; flex-wrap: wrap; }
+.boton {
+  font: inherit; font-weight: 600; min-height: 50px; padding: 12px 20px; border-radius: 14px;
+  border: 1.5px solid var(--brand); background: var(--brand); color: var(--on-brand);
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  flex: 1 1 auto; text-align: center;
+}
+.boton.secundario { background: transparent; color: var(--brand-strong); border-color: var(--line); }
+.boton[disabled] { opacity: .45; cursor: not-allowed; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips .opcion { min-height: 46px; padding: 8px 16px; font-size: .98rem; }
+.enlace { font: inherit; background: none; border: 0; padding: 0; color: var(--brand-strong); text-decoration: underline; cursor: pointer; text-align: left; }
+.faltan { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pie { font-size: .82rem; color: var(--muted); padding-top: 8px; }
+:focus-visible { outline: 3px solid var(--soft); outline-offset: 2px; }
+
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:first-child, th:first-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabla { overflow-x: auto; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+</head>
+<body>
+<main id="app"></main>
+
+<script>
+/* Cada ítem: [número, texto, pide descripción (0/1), fila en el Excel del centro] */
+const ITEMS = [["1","Actúa como si fuera mucho menor que su edad",0,5],["2","Toma bebidas alcohólicas sin permiso de los padres. Especifique:",1,6],["3","Discute mucho",0,7],["4","Deja sin terminar lo que él /ella empieza",0,8],["5","Disfruta de muy pocas cosas",0,9],["6","Hace la caca fuera de la taza del escusado (en la ropa, en el suelo, etc.)",0,10],["7","Fanfarronea. Le gusta presumir",0,11],["8","No se puede concentrar, no puede estar atento mucho rato",0,12],["9","No se puede quitar ciertas ideas de la cabeza, manías, obsesiones. Especifique:",1,13],["10","No puede quedarse quieto(a); es inquieto(a) o hiperactivo(a)",0,14],["11","Es demasiado dependiente o apegado(a) a los adultos",0,15],["12","Se queja de que se siente solo",0,16],["13","Está confundido(a), o parece como si estuviera en las nubes.",0,17],["14","Llora mucho",0,18],["15","Es cruel con los animales",0,19],["16","Es cruel, abusivo(a) (abusador), o malo(a) con los demás",0,20],["17","Se pierde en sus pensamientos, sueña despierto",0,21],["18","Se hace intencionadamente daño, ha hecho algún intento de suicidio, etc.",0,22],["19","Exige mucha atención",0,23],["20","Rompe o destroza sus cosas, juguetes",0,24],["21","Rompe o destroza las cosas o juguetes de los demás",0,25],["22","No obedece en casa",0,26],["23","No obedece en la escuela",0,27],["24","No come bien",0,28],["25","No se lleva bien con los demás niños/as",0,29],["26","No parece sentirse culpable después de portarse mal",0,30],["27","Se pone celoso fácilmente",0,31],["28","Rompe las reglas en casa, la escuela o en cualquier lugar",0,32],["29","Tiene miedo a ciertos animales, sitios o situaciones (excepto la escuela). Especifique:",1,33],["30","Le da miedo ir a la escuela",0,34],["31","Tiene miedo a hacer o pensar algo malo",0,35],["32","Siente que debe ser perfecto(a)",0,36],["33","Siente o se queja de que nadie lo quiere",0,37],["34","Piensa que es perseguido/a por alguien, siente que otros lo(a) quieren perjudicar",0,38],["35","Se siente menos o cree que no vale nada",0,39],["36","Se lastima accidentalmente con mucha frecuencia, es propenso a tener accidentes",0,40],["37","Se mete mucho en peleas",0,41],["38","Los demás se burlan de él /ella a menudo",0,42],["39","Se junta con niños(as) / jóvenes que se meten en problemas",0,43],["40","Oye cosas que no existen, por ejemplo voces. Especifique:",1,44],["41","Es muy impulsivo/a, actúa sin pensar",0,45],["42","Prefiere más estar solo que con otras personas",0,46],["43","Es mentiroso/a",0,47],["44","Se muerde las uñas",0,48],["45","Es nervioso/a, se ve tenso/a",0,49],["46","Tiene gestos o movimientos nerviosos, tics. Describa:",1,50],["47","Tiene pesadillas",0,51],["48","No les cae bien a otros niños(as)/jóvenes",0,52],["49","Padece de estreñimiento",0,53],["50","Es demasiado miedoso/a",0,54],["51","Se marea",0,55],["52","Se siente demasiado culpable",0,56],["53","Come demasiado",0,57],["54","Se siente muy cansado/a, sin razón para estarlo",0,58],["55","Tiene demasiado peso para su edad",0,59],["56a","Dolores. Especifique:",1,61],["56b","Dolor de cabeza",0,62],["56c","Nauseas, ganas de vomitar",0,63],["56d","Problemas con los ojos (no incluye usar lentes). Describa:",1,64],["56e","Sarpullido u otros problemas con la piel",0,65],["56f","Dolores de estómago",0,66],["56g","Vómitos",0,67],["56h","Otros. Describa:",1,68],["57","Ataca físicamente a otras personas",0,69],["58","Se mete el dedo en la nariz, se araña la piel u otras partes del cuerpo. Describa:",1,70],["59","Juega con sus partes sexuales en público",0,71],["60","Juega mucho con sus genitales, se masturba mucho",0,72],["61","Su trabajo escolar es flojo",0,73],["62","Es torpe, con poca coordinación",0,74],["63","Prefiere jugar con niños/as mayores que él/ella",0,75],["64","Prefiere jugar con niños/as más pequeños que él/ella",0,76],["65","Se niega a hablar fuera de la familia",0,77],["66","Repite algunos actos de forma sucesiva, de forma compulsiva. Describa:",1,78],["67","Se fuga de casa",0,79],["68","Grita mucho",0,80],["69","Reservado/a, se guarda las cosas para sí mismo/a",0,81],["70","Ve cosas que no existen. Describa:",1,82],["71","Es penoso(a), se avergüenza con facilidad",0,83],["72","Quema cosas",0,84],["73","Tiene problemas sexuales. Describa:",1,85],["74","Le gusta llamar la atención o hacerse el /la gracioso(a).",0,86],["75","Es demasiado tímido/a o retraído/a",0,87],["76","Duerme menos que la mayoría de los niños/as de su edad",0,88],["77","Duerme más que la mayoría de los niños/as de su edad, durante el día y/o la noche. Describa:",1,89],["78","No presta atención o se distrae fácilmente",0,90],["79","Tiene problemas para hablar o de lenguaje. Describa:",1,91],["80","Pone la mirada en blanco, ve al vacío.",0,92],["81","Roba en casa",0,93],["82","Roba fuera de casa",0,94],["83","Almacena cosas que no necesita. Describa:",1,95],["84","Comportamiento raro o extraño. Describa:",1,96],["85","Tiene ideas raras o extrañas. Describa:",1,97],["86","Es necio(a), malhumorado(a) o irritable",0,98],["87","Su estado de ánimo o sus sentimientos cambian de un momento a otro",0,99],["88","Pone mala cara",0,100],["89","Es suspicaz, desconfiado/a, receloso / a",0,101],["90","Dice malas palabras o groserías",0,102],["91","Habla de quererse matar.",0,103],["92","Habla o se levanta o camina cuando está dormido/a. Describa:",1,104],["93","Habla demasiado",0,105],["94","Se burla mucho de los demás.",0,106],["95","Tiene muchos berrinches, mal genio",0,107],["96","Piensa mucho en cosas sexuales",0,108],["97","Amenaza a otros",0,109],["98","Se chupa el dedo",0,110],["99","Fuma, masca o inhala tabaco",0,111],["100","No duerme bien. Describa:",1,112],["101","Falta a la escuela, sin motivo.",0,113],["102","Es poco activo/a, lento/a, le falta energía",0,114],["103","Está infeliz, triste o deprimido/a",0,115],["104","Es más ruidoso(a) de lo común",0,116],["105","Consume drogas. Describa:",1,117],["106","Comete actos de vandalismo, destruye cosas públicas",0,118],["107","Se orina en la ropa durante el día",0,119],["108","Se orina en la cama",0,120],["109","Se queja mucho",0,121],["110","Desea ser del sexo opuesto",0,122],["111","No se relaciona con los demás niños/as, no tiene amigos/as",0,123],["112","Se preocupa mucho",0,124],["113","Por favor, describa cualquier problema que tenga su hijo/a y que no aparezca en la lista:",1,125]];
+const OPC = ["No es cierto", "Algo o algunas veces cierto", "Muy cierto o cierto a menudo"];
+const POR_PARTE = 10, PARTES = Math.ceil(ITEMS.length / POR_PARTE);
+const P_REVISION = PARTES + 1, P_ENVIO = PARTES + 2, P_GRACIAS = PARTES + 3;
+const MAX_BLANCOS = 7, MAX_NOTA = 150, CLAVE = "mad-preguntas-v1";
+const LETRA = { "Mamá": "M", "Papá": "P", "Otro cuidador": "O" };
+const app = document.getElementById("app");
+/* Opcional: agrega ?wa=5939XXXXXXXX al enlace para que WhatsApp abra directo el chat del centro. */
+const TEL = (new URLSearchParams(location.search).get("wa") || "").replace(/\D/g, "").slice(0, 15);
+
+let S = { quien: null, r: {}, d: {}, paso: 0 };
+function cargar() { try { const t = localStorage.getItem(CLAVE); if (t) S = Object.assign(S, JSON.parse(t)); } catch (e) {} }
+function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch (e) {} }
+function borrar() { try { localStorage.removeItem(CLAVE); } catch (e) {} }
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const respondidas = () => ITEMS.filter((i) => S.r[i[0]] !== undefined).length;
+const sinResponder = () => ITEMS.filter((i) => S.r[i[0]] === undefined);
+const limpio = (t) => t.replace(/\s*(Especifique|Describa)\s*:\s*$/i, "").replace(/\.$/, "");
+const unaLinea = (t) => String(t).replace(/\s+/g, " ").trim().slice(0, MAX_NOTA);
+
+/* ---------- código que viaja por WhatsApp ---------- */
+function suma(s) { let t = 0; for (let i = 0; i < s.length; i++) t += (s[i] === "-" ? 0 : +s[i] + 1) * (i + 1); return String(t % 97).padStart(2, "0"); }
+function codigo(st) {
+  const s = ITEMS.map((i) => (st.r[i[0]] === undefined ? "-" : String(st.r[i[0]]))).join("");
+  return "MAD1." + (LETRA[st.quien] || "O") + "." + s + "." + suma(s);
+}
+function mensaje(st) {
+  const lineas = ["Respuestas para el Centro Psicológico MAD", "Responde: " + (st.quien || "Otro cuidador"), codigo(st)];
+  const notas = ITEMS.filter((i) => st.d[i[0]] && unaLinea(st.d[i[0]])).map((i) => i[0] + ") " + unaLinea(st.d[i[0]]));
+  if (notas.length) lineas.push("Notas:", ...notas);
+  return lineas.join("\n");
+}
+function leer(txt) {
+  const m = String(txt).match(/MAD1\.([MPO])\.([012-]{120})\.(\d{2})/);
+  if (!m) return { error: "No encuentro las respuestas en ese texto. Pega el mensaje completo, tal como llegó." };
+  if (suma(m[2]) !== m[3]) return { error: "El mensaje llegó incompleto o cambiado. Pide que lo envíen otra vez." };
+  const notas = {}, validos = new Set(ITEMS.map((i) => i[0])), corte = txt.indexOf("Notas:");
+  if (corte >= 0) txt.slice(corte).split(/\r?\n/).forEach((l) => { const k = l.match(/^\s*(\d{1,3}[a-h]?)\)\s*(.+)$/); if (k && validos.has(k[1])) notas[k[1]] = k[2].trim(); });
+  const r = {}; ITEMS.forEach((i, x) => { if (m[2][x] !== "-") r[i[0]] = +m[2][x]; });
+  return { quien: { M: "Mamá", P: "Papá", O: "Otro cuidador" }[m[1]], r, notas };
+}
+function columnaExcel(r) {
+  const porFila = {}; ITEMS.forEach((i) => { porFila[i[3]] = r[i[0]] === undefined ? "" : String(r[i[0]]); });
+  const filas = []; for (let f = 5; f <= 125; f++) filas.push(porFila[f] === undefined ? "" : porFila[f]);
+  return filas.join("\n");
+}
+
+/* ---------- pantallas de la familia ---------- */
+function barra(titulo) {
+  const n = respondidas();
+  return `<div class="barra"><div class="barra-fila"><strong>${esc(titulo)}</strong><span>${n} de ${ITEMS.length} respondidas</span></div>
+    <div class="riel" role="progressbar" aria-valuemin="0" aria-valuemax="${ITEMS.length}" aria-valuenow="${n}" aria-label="Avance"><i style="width:${(n / ITEMS.length) * 100}%"></i></div></div>`;
+}
+function vistaBienvenida() {
+  const n = respondidas();
+  return `<p class="centro">Centro Psicológico MAD</p>
+  <h1>Unas preguntas para conocer mejor a tu hijo o hija</h1>
+  <p>Tu terapeuta te pide este momento para entender cómo está en casa y enfocar mejor su acompañamiento.</p>
+  <ul class="datos">
+    <li>Toma entre 15 y 20 minutos. Puedes parar y seguir después: tu avance se guarda en este celular.</li>
+    <li>No hay respuestas buenas ni malas. Si no sabes qué responder en alguna, déjala en blanco.</li>
+    <li>Tus respuestas solo las verá el equipo que acompaña a tu hijo o hija en el centro.</li>
+  </ul>
+  <div class="caja pila"><h2>Cómo responder</h2>
+    <p>Vas a leer frases que describen a niños y adolescentes. En cada una, marca qué tan cierta es para tu hijo o hija <strong>ahora o en los últimos 6 meses</strong>.</p></div>
+  <div class="pila"><h2 id="t-quien">¿Quién responde?</h2>
+    <div class="chips" role="radiogroup" aria-labelledby="t-quien">${Object.keys(LETRA).map((q, x) =>
+      `<button type="button" class="opcion" role="radio" id="q-${x}" data-quien="${q}" aria-checked="${S.quien === q}">${q}</button>`).join("")}</div></div>
+  <div class="botones"><button type="button" class="boton" id="b-empezar" data-ir="${n ? Math.max(1, Math.min(S.ultimo || 1, PARTES)) : 1}" ${S.quien ? "" : "disabled"}>${n ? `Continuar (${n} de ${ITEMS.length})` : "Empezar"}</button></div>`;
+}
+function vistaPregunta(i) {
+  const [n, t, d] = i, v = S.r[n], esGrupo = /^56[a-h]$/.test(n), abierta = n === "113";
+  const verNota = d && (abierta || v > 0);
+  return `<section class="pregunta" id="p-${n}">
+    ${esGrupo ? `<p class="grupo">Problemas físicos sin causa médica conocida</p>` : ""}
+    <p class="texto" id="t-${n}"><span class="num">${esc(n)}</span><span>${esc(limpio(t))}</span></p>
+    <div class="opciones" role="radiogroup" aria-labelledby="t-${n}">${OPC.map((o, x) =>
+      `<button type="button" class="opcion" role="radio" id="o-${n}-${x}" data-n="${n}" data-v="${x}" aria-checked="${v === x}">${o}</button>`).join("")}</div>
+    ${verNota ? `<label class="mas" for="d-${n}">${abierta ? "Escríbelo aquí" : "Si quieres, cuéntanos un poco más"}
+      <textarea id="d-${n}" data-nota="${n}" rows="2" maxlength="${MAX_NOTA}">${esc(S.d[n] || "")}</textarea></label>` : ""}
+  </section>`;
+}
+function vistaParte(p) {
+  const desde = (p - 1) * POR_PARTE, grupo = ITEMS.slice(desde, desde + POR_PARTE);
+  return barra(`Parte ${p} de ${PARTES}`) + grupo.map(vistaPregunta).join("") +
+    `<div class="botones"><button type="button" class="boton secundario" id="b-atras" data-ir="${p - 1}">Atrás</button>
+     <button type="button" class="boton" id="b-sigue" data-ir="${p + 1}">${p === PARTES ? "Revisar y enviar" : "Siguiente"}</button></div>`;
+}
+function vistaRevision() {
+  const f = sinResponder(), muchas = f.length > MAX_BLANCOS;
+  const lista = f.length ? `<ul class="faltan">${f.map((i) => `<li><button type="button" class="enlace" id="f-${i[0]}" data-saltar="${i[0]}">${esc(i[0])}. ${esc(limpio(i[1]))}</button></li>`).join("")}</ul>` : "";
+  return barra("Revisión") + `<h1>${f.length ? "Ya casi" : "Respondiste todo"}</h1>
+    ${!f.length ? `<p>Gracias por tu tiempo. Solo falta enviar tus respuestas.</p>` : muchas
+      ? `<p class="aviso">Quedaron ${f.length} preguntas sin responder. Para enviar, responde al menos ${f.length - MAX_BLANCOS} más. Toca una para ir a ella.</p>`
+      : `<p>Quedaron ${f.length} sin responder. Puedes enviarlo así, o tocar una para responderla.</p>`}
+    ${lista}
+    <div class="botones"><button type="button" class="boton secundario" id="b-atras" data-ir="${PARTES}">Atrás</button>
+    <button type="button" class="boton" id="b-enviar" data-ir="${P_ENVIO}" ${muchas ? "disabled" : ""}>Continuar al envío</button></div>`;
+}
+function vistaEnvio() {
+  const m = mensaje(S);
+  return `<p class="centro">Centro Psicológico MAD</p><h1>Envía tus respuestas</h1>
+    <p>Al tocar el botón se abre WhatsApp con tus respuestas ya escritas. Elige el chat de tu terapeuta y pulsa enviar.</p>
+    <div class="botones"><a class="boton" id="b-wa" target="_blank" rel="noopener" href="https://wa.me/${TEL}?text=${encodeURIComponent(m)}">Abrir WhatsApp</a></div>
+    <div class="caja pila"><h2>Si WhatsApp no se abre</h2>
+      <p>Copia este texto y pégalo en el chat de tu terapeuta.</p>
+      <textarea class="codigo" id="c-mensaje" rows="5" readonly>${esc(m)}</textarea>
+      <div class="botones"><button type="button" class="boton secundario" id="b-copiar" data-copiar="c-mensaje">Copiar mis respuestas</button></div>
+      <p class="suave" id="e-copiar" role="status"></p></div>
+    <div class="botones"><button type="button" class="boton secundario" id="b-atras" data-ir="${P_REVISION}">Atrás</button>
+    <button type="button" class="boton" id="b-listo" data-ir="${P_GRACIAS}">Ya lo envié</button></div>`;
+}
+function vistaGracias() {
+  return `<p class="centro">Centro Psicológico MAD</p><h1>Gracias por este tiempo</h1>
+    <p>Si el mensaje ya salió por WhatsApp, no necesitas hacer nada más. Puedes cerrar esta página.</p>
+    <p class="suave">Tus respuestas ya no están guardadas en este celular.</p>
+    <p><button type="button" class="enlace" id="b-otra" data-reiniciar="1">Otra persona va a responder en este celular</button></p>`;
+}
+
+/* ---------- pantalla del equipo ---------- */
+let L = null;
+function vistaEquipo() {
+  let res = "";
+  if (L && L.error) res = `<p class="aviso" role="alert">${esc(L.error)}</p>`;
+  else if (L) {
+    const f = ITEMS.filter((i) => L.r[i[0]] === undefined), celda = L.quien === "Papá" ? "D5" : L.quien === "Mamá" ? "E5" : "D5 o E5, según quién haya respondido";
+    const notas = ITEMS.filter((i) => L.notas[i[0]]);
+    res = `<div class="caja pila"><h2>Respondió: ${esc(L.quien)}</h2>
+      <p>${ITEMS.length - f.length} de ${ITEMS.length} respondidas${f.length ? `. En blanco: ${f.map((i) => esc(i[0])).join(", ")}.` : "."}</p>
+      <p>Pega en la celda <strong>${celda}</strong> de la hoja "Inventario de 6 a 18 años". Son 121 filas (de la 5 a la 125); la fila 60 va vacía.</p>
+      <textarea class="codigo" id="c-excel" rows="4" readonly>${esc(columnaExcel(L.r))}</textarea>
+      <div class="botones"><button type="button" class="boton" id="b-copiar-excel" data-copiar="c-excel">Copiar para el Excel</button></div>
+      <p class="suave" id="e-copiar" role="status"></p></div>
+      ${notas.length ? `<div class="pila"><h2>Lo que escribió</h2><div class="tabla"><table><tbody>${notas.map((i) => `<tr><td>${esc(i[0])}</td><td>${esc(limpio(i[1]))}</td><td>${esc(L.notas[i[0]])}</td></tr>`).join("")}</tbody></table></div></div>` : ""}
+      <div class="pila"><h2>Todas las respuestas</h2><div class="tabla"><table><thead><tr><th>N.°</th><th>Frase</th><th>Respuesta</th></tr></thead><tbody>${ITEMS.map((i) =>
+        `<tr><td>${esc(i[0])}</td><td>${esc(limpio(i[1]))}</td><td>${L.r[i[0]] === undefined ? "—" : L.r[i[0]] + " · " + OPC[L.r[i[0]]]}</td></tr>`).join("")}</tbody></table></div></div>`;
+  }
+  return `<p class="centro">Centro Psicológico MAD · Equipo</p><h1>Leer las respuestas</h1>
+    <p>Pega aquí el mensaje de WhatsApp tal como llegó. Nada se guarda ni se envía: todo ocurre en este equipo.</p>
+    <textarea class="codigo" id="c-pegar" rows="5" placeholder="Pega aquí el mensaje">${L && L.texto ? esc(L.texto) : ""}</textarea>
+    <div class="botones"><button type="button" class="boton" id="b-leer" data-leer="1">Leer respuestas</button>
+    <a class="boton secundario" id="b-familia" href="#familia">Ver la página de la familia</a></div>${res}`;
+}
+
+/* ---------- navegación ---------- */
+function pintar(alInicio) {
+  const equipo = location.hash === "#equipo";
+  let h;
+  if (equipo) h = vistaEquipo();
+  else if (S.paso === 0) h = vistaBienvenida();
+  else if (S.paso <= PARTES) h = vistaParte(S.paso);
+  else if (S.paso === P_REVISION) h = vistaRevision();
+  else if (S.paso === P_ENVIO) h = vistaEnvio();
+  else h = vistaGracias();
+  app.innerHTML = h + (equipo ? "" : `<p class="pie"><a class="enlace" href="#equipo">Equipo MAD</a></p>`);
+  if (alInicio) window.scrollTo(0, 0);
+}
+function ir(p) {
+  S.paso = Math.max(0, Math.min(p, P_GRACIAS));
+  if (S.paso >= 1 && S.paso <= PARTES) S.ultimo = S.paso;
+  if (S.paso === P_GRACIAS) S = { quien: null, r: {}, d: {}, paso: P_GRACIAS };
+  guardar();
+  pintar(true);
+}
+async function copiar(id) {
+  const caja = document.getElementById(id), estado = document.getElementById("e-copiar");
+  try { await navigator.clipboard.writeText(caja.value); if (estado) estado.textContent = "Copiado. Ahora pégalo donde corresponde."; }
+  catch (e) { caja.focus(); caja.select(); if (estado) estado.textContent = "Quedó seleccionado: mantén pulsado y elige Copiar."; }
+}
+app.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button, a"); if (!b || b.disabled) return;
+  const d = b.dataset;
+  if (d.quien) { S.quien = d.quien; guardar(); pintar(false); document.getElementById("b-empezar").focus(); }
+  else if (d.n) {
+    const v = +d.v; if (S.r[d.n] === v) delete S.r[d.n]; else S.r[d.n] = v;
+    guardar();
+    const viejo = document.getElementById("p-" + d.n), caja = document.createElement("div");
+    caja.innerHTML = vistaPregunta(ITEMS.find((i) => i[0] === d.n));
+    viejo.replaceWith(caja.firstElementChild);
+    document.getElementById(b.id).focus({ preventScroll: true });
+    const riel = document.querySelector(".barra"); if (riel) { const t = document.createElement("div"); t.innerHTML = barra(riel.querySelector("strong").textContent); riel.replaceWith(t.firstElementChild); }
+  }
+  else if (d.saltar) { const x = ITEMS.findIndex((i) => i[0] === d.saltar); ir(Math.floor(x / POR_PARTE) + 1); const e = document.getElementById("p-" + d.saltar); if (e) e.scrollIntoView({ block: "start" }); }
+  else if (d.copiar) copiar(d.copiar);
+  else if (d.leer) { const t = document.getElementById("c-pegar").value; L = leer(t); L.texto = t; pintar(false); }
+  else if (d.reiniciar) { S = { quien: null, r: {}, d: {}, paso: 0 }; borrar(); pintar(true); }
+  else if (d.ir !== undefined) ir(+d.ir);
+});
+app.addEventListener("input", (ev) => { const n = ev.target.dataset && ev.target.dataset.nota; if (n) { S.d[n] = ev.target.value; guardar(); } });
+window.addEventListener("hashchange", () => pintar(true));
+cargar();
+pintar(false);
+</script>
+</body>
+</html>
